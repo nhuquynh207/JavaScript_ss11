@@ -121,15 +121,15 @@ const complianceVerify = (list)=>{
     let checkAge=list.some(ol=>ol.Age<18);
     let checkStatus=list.every(ol =>ol.Status==="active");
     let inforAge=list.find(ol=>ol.Age<18);
-    let inforStutus=list.find(ol => ol.Status=="inactive");
+    let inforStatus=list.find(ol => ol.Status=="inactive");
     alert(`
 Có ít nhất 1 sinh viên dưới 18 tuổi:${checkAge}
     Sinh viên tìm thấy:
-    ->${inforAge.Name} (Tuổi:${inforAge.Age})
+    -> ${inforAge ? inforAge.Name + " (Tuổi: " + inforAge.Age + ")" : "Không có"}
 
 Tất cả sinh viên đều trong trạng thái hoạt động:${checkStatus}
     Sinh viên không hoạt động:
-    ->${inforStutus.Name} (Trạng thái:${inforStutus.Status});
+    ->${inforStatus ? inforStatus.Name + " (Trạng thái: " + inforStatus.Status + ")" : "Không có"};
 `);
 };
 
